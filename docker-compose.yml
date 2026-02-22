@@ -1,14 +1,19 @@
-version: '3.8'
+version: "3.8"
 
 services:
   osint-mcp:
     build: .
     image: osint-tools-mcp-server:latest
     container_name: osint-tools-mcp
+    network_mode: host
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     environment:
       - PYTHONUNBUFFERED=1
+      - MCP_API_KEY=${MCP_API_KEY} # Set in .env file or export before running
+      - MCP_HOST=127.0.0.1
+      - MCP_PORT=8085
     volumes:
       - ./reports:/app/reports
-    stdin_open: true
-    tty: true
     restart: unless-stopped

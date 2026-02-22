@@ -131,7 +131,7 @@ async def handle_maigret(params: Dict[str, Any]) -> Dict[str, Any]:
     username = params["username"]
     timeout = params.get("timeout", 10000)
     
-    cmd = ["maigret", username, "--timeout", str(timeout), "--json"]
+    cmd = ["maigret", username, "--timeout", str(timeout), "-J", "simple"]
     
     stdout, stderr, returncode = await run_command_in_venv(cmd)
     
@@ -162,7 +162,7 @@ async def handle_blackbird(params: Dict[str, Any]) -> Dict[str, Any]:
     
     cmd = ["python3", "/opt/blackbird/blackbird.py", "-u", username, "--timeout", str(timeout)]
     
-    stdout, stderr, returncode = await run_command_in_venv(cmd)
+    stdout, stderr, returncode = await run_command_in_venv(cmd, cwd="/opt/blackbird")
     
     if returncode == 0:
         return {"success": True, "content": stdout}
